@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu ruta para tu mejor año profesional</title>
+<meta name="claude:search" content="Mapa web interactivo para titulados y egresados que aún no se titulan: en cuatro estaciones (Reconoce, Ubica, Transforma, Acciona) la persona reconoce sus logros y fortalezas, califica 8 áreas de su vida profesional en una rueda, elige su camino posible y define su meta y primer paso. Al final ve su ruta resumida. Estilo camino ilustrado, turquesa y dorado, letras redondeadas.">
+<meta name="description" content="Terminaste la universidad, con título o en camino a él. Descubre en minutos hacia dónde ir y el camino para tener tu mejor año profesional.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tu ruta para tu mejor año profesional">
+<meta property="og:description" content="Terminaste la universidad, con título o en camino a él. Descubre en minutos hacia dónde ir y el camino para tener tu mejor año profesional.">
+<!-- Portada al compartir el link (WhatsApp, Facebook, Instagram, TikTok). Sube portada.png junto a este archivo y reemplaza TU-DOMINIO.com por tu dominio real (4 veces). -->
+<meta property="og:image" content="https://TU-DOMINIO.com/portada.png">
+<meta property="og:image:secure_url" content="https://TU-DOMINIO.com/portada.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Ruta para tu mejor año profesional: mapa con las estaciones Reconoce, Ubica, Transforma y Acciona">
+<meta property="og:url" content="https://TU-DOMINIO.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://TU-DOMINIO.com/portada.png">
+<link rel="icon" href="portada.png">
+<link rel="artifact-thumbnail" href="portada.png">
+<meta property="og:site_name" content="Revoluciona con Sandra">
+<meta property="og:locale" content="es_PE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana, motivadora y profesional — Sandra hablándole a quien terminó la universidad (con título o aún sin él) y se pregunta "¿y ahora qué?"
+   IDEA: el título no es la meta final, es el punto de partida de un nuevo camino de 4 estaciones (R-U-T-A)
+   PICTURE: camino que arranca en un birrete y sube hacia una bandera de "¡Mi mejor año!"; rueda profesional en radar
+   COLOUR and TYPE: crema de fondo, turquesa dominante, dorado de acento, navy para texto; Baloo 2 + Nunito, Caveat para notas
+   LAYOUT: una columna tipo app para celular, pantallas por estación, tarjetas redondeadas */
+:root{color-scheme:light;--bg:#FFF8E7;--card:#fff;--ink:#16324F;--soft:#4d6680;--tq:#1B9C9C;--tq2:#E3F4F3;--gd:#F5A623;--gd2:#FDEFD3;--line:#e9dfc8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.btn,.chip,.pill{font-family:"Baloo 2",Nunito,sans-serif}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 40px;position:relative;z-index:1}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.brand{font-size:13px;color:var(--soft);text-align:center;font-weight:700;letter-spacing:.2px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.blobs{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;animation:fl 16s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:320px;height:320px;background:#bfe7e4;top:-90px;left:-110px}
+.blobs i:nth-child(2){width:260px;height:260px;background:#fde3ad;bottom:-80px;right:-90px;animation-delay:-6s}
+.blobs i:nth-child(3){width:180px;height:180px;background:#d7efed;top:45%;right:-70px;animation-delay:-10s}
+@keyframes fl{to{transform:translate(30px,40px) scale(1.12)}}
+
+.top{display:none;position:sticky;top:0;z-index:5;background:rgba(255,248,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top.on{display:block}
+.top .in{max-width:560px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:6px}
+.st{display:flex;align-items:center;gap:6px;flex:1}
+.dot{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 16px "Baloo 2";background:#fff;color:var(--soft);border:2px solid var(--line);transition:.3s}
+.dot.done{background:var(--tq);color:#fff;border-color:var(--tq)}
+.dot.now{background:var(--gd);color:#fff;border-color:var(--gd);transform:scale(1.12);box-shadow:0 0 0 5px rgba(245,166,35,.22)}
+.bar{flex:1;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px)}
+.bar.done{background:var(--tq)}
+.flag{font-size:20px}
+.home{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:20px;cursor:pointer;margin-right:4px;display:grid;place-items:center}
+.home:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+
+.scr{display:none;animation:in .45s ease}
+.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.seal{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tq);color:var(--tq);border-radius:99px;padding:5px 14px 5px 6px;font:700 14px "Baloo 2"}
+.seal b{width:26px;height:26px;border-radius:50%;background:var(--tq);color:#fff;display:grid;place-items:center;font-size:13px}
+.hero h1{font-size:clamp(34px,9vw,46px);font-weight:800;margin:16px 0 10px}
+.hero h1 em{font-style:normal;color:var(--tq)}
+.kicker{font:700 26px Caveat,cursive;color:var(--gd);margin-top:14px;display:block;line-height:1}
+.promise{font-size:18px;color:var(--soft);font-weight:600}
+.map{margin:18px -6px 6px;background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(22,50,79,.08);padding:6px}
+.map svg{display:block;width:100%;height:auto}
+.ruta{background:var(--tq2);border-radius:22px;padding:16px 18px;margin:16px 0}
+.ruta p{font-weight:700}
+.ruta span{color:var(--tq);font:800 19px "Baloo 2"}
+.brandTop{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;margin:0 0 12px;background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px 6px 6px;font:700 15px "Baloo 2";box-shadow:0 6px 16px rgba(22,50,79,.18)}
+.bmark{width:26px;height:26px;border-radius:50%;background:var(--gd);color:var(--ink);display:inline-grid;place-items:center;font-size:14px;flex:none}
+.brandFoot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font:700 15px "Baloo 2";color:var(--ink)}
+.rutaT{font:800 20px "Baloo 2"!important;margin-bottom:4px}
+.rutaD{font-weight:600!important;font-size:15.5px;color:var(--soft)}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rgrid div{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.rgrid b{width:34px;height:34px;border-radius:11px;background:var(--tq);color:#fff;display:grid;place-items:center;font:800 18px "Baloo 2";margin-bottom:4px}
+.rgrid strong{font:800 17px/1.1 "Baloo 2"}
+.rgrid em{font-style:normal;font:700 13.5px Nunito;color:var(--tq)}
+.rgrid small{font:600 13.5px/1.35 Nunito;color:var(--soft)}
+.rutaF{margin-top:12px!important;font-size:14.5px;text-align:center}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600;color:var(--soft)}
+.for{display:grid;gap:8px;margin:16px 0 4px}
+.for div{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 14px;font-weight:700;font-size:15.5px;box-shadow:0 4px 14px rgba(22,50,79,.05)}
+.for i{font-style:normal;font-size:20px}
+.field{margin:18px 0 6px}
+label.q{display:block;font:700 18px "Baloo 2";margin-bottom:8px;line-height:1.25}
+label.q small{font:600 15px Nunito;color:var(--soft)}
+input[type=text],textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 15px;outline:none;transition:.2s}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--tq);box-shadow:0 0 0 4px rgba(27,156,156,.15)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:99px;background:var(--tq);color:#fff;font-size:19px;font-weight:700;cursor:pointer;margin-top:18px;box-shadow:0 6px 0 #137474;transition:transform .12s,box-shadow .12s;text-decoration:none;padding:0 20px;text-align:center}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #137474}
+.btn:focus-visible,.chip:focus-visible,.back:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
+.btn.gold{background:var(--gd);box-shadow:0 6px 0 #c9830f;color:#16324F}
+.btn.ghost{background:#fff;color:var(--tq);box-shadow:0 4px 0 var(--line);border:2px solid var(--tq)}
+.back{background:none;border:0;color:var(--soft);font:700 15px Nunito;cursor:pointer;padding:12px 4px;min-height:44px}
+.err{color:#b3560a;font-weight:700;font-size:15px;margin-top:10px;min-height:1px}
+
+.stHead{display:flex;align-items:center;gap:14px;margin:8px 0 6px}
+.big{width:64px;height:64px;flex:none;border-radius:22px;background:var(--tq);color:#fff;display:grid;place-items:center;font:800 36px "Baloo 2";box-shadow:0 6px 0 #137474;transform:rotate(-4deg)}
+.stHead small{display:block;color:var(--tq);font:700 15px Nunito}
+.stHead h2{font-size:clamp(28px,7.5vw,36px);font-weight:800}
+.lead{color:var(--soft);font-weight:600;margin:6px 0 4px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 8px 24px rgba(22,50,79,.07);margin:16px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:9px 15px;min-height:44px;font-size:16px;font-weight:600;cursor:pointer;transition:.18s}
+.chip.on{background:var(--tq);border-color:var(--tq);color:#fff}
+.tip{display:flex;gap:12px;background:var(--gd2);border-radius:20px;padding:14px 16px;margin:18px 0}
+.tip .ic{width:40px;height:40px;flex:none;border-radius:50%;background:var(--gd);display:grid;place-items:center;font-size:20px}
+.tip b{display:block;font:700 17px "Baloo 2"}
+.tip p{font-size:15.5px}
+.nav{display:flex;align-items:center;gap:10px}
+.nav .btn{flex:1}
+.mini{margin-top:12px;background:var(--tq2);border-radius:16px;padding:12px 14px;font-size:15px;font-weight:600;display:none}
+.mini.on{display:block;animation:in .4s ease}
+
+.parts{display:grid;gap:14px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 10px;align-items:center}
+.part span{font-weight:700;font-size:15.5px}
+.part output{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:800 19px "Baloo 2";background:var(--tq2);color:var(--tq)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--tq) var(--p,50%),#eadfca var(--p,50%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--tq) var(--p,50%),#eadfca var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:#fff;border:4px solid var(--gd);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--gd)}
+input[type=range]:focus-visible{outline:3px solid var(--gd);outline-offset:2px;border-radius:8px}
+.radar{max-width:380px;margin:0 auto}
+.radar svg{display:block;width:100%;height:auto}
+.read{text-align:center;font-weight:700;margin-top:6px}
+.read b{color:var(--tq)}
+.scale{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);font-weight:700;margin-bottom:10px}
+
+.frenos{display:grid;gap:10px}
+.fr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:13px 15px;min-height:60px;cursor:pointer;font:600 16px Nunito;color:var(--ink);transition:.18s}
+.fr i{font-style:normal;font-size:24px;width:42px;height:42px;flex:none;border-radius:14px;background:var(--gd2);display:grid;place-items:center}
+.fr b{display:block;font:700 17px "Baloo 2"}
+.fr.on{border-color:var(--tq);background:var(--tq2)}
+.fr:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.reframe{display:none;margin-top:16px}
+.reframe.on{display:block;animation:in .4s ease}
+.asks{background:var(--tq);color:#fff;border-radius:18px;padding:14px 16px;font-weight:700}
+.asks small{display:block;font:700 13px Nunito;opacity:.85;margin-bottom:2px}
+.keys{margin-top:12px}
+.keys > p{font:700 16px "Baloo 2";margin-bottom:8px}
+.kv{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-weight:600;font-size:15.5px}
+.kv:first-of-type{border-top:0}
+.kv span{flex:1}
+.kv b{font:800 16px "Baloo 2";border-radius:10px;padding:2px 10px}
+.keynote{margin-top:10px;font-size:15px;font-weight:600;color:var(--soft)}
+
+.sug{margin-top:10px;font-size:15px;color:var(--soft)}
+.sug button{display:block;width:100%;text-align:left;margin-top:8px;background:var(--tq2);border:0;border-radius:14px;padding:11px 14px;font:600 15px Nunito;color:var(--ink);cursor:pointer;min-height:44px}
+.smart{margin-top:10px;font-size:14.5px;color:var(--soft);font-weight:600}
+
+.res h2{font-size:clamp(30px,8vw,40px);font-weight:800;margin:10px 0 6px}
+.res h2 em{font-style:normal;color:var(--tq)}
+.rs{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px dashed var(--line)}
+.rs:first-of-type{border-top:0;padding-top:4px}
+.rs .l{width:44px;height:44px;border-radius:14px;background:var(--tq);color:#fff;display:grid;place-items:center;font:800 22px "Baloo 2"}
+.rs h3{font-size:18px;font-weight:700;margin-bottom:2px}
+.rs p{font-size:15.5px}
+.rs p+p{margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{background:var(--tq2);color:var(--tq);border-radius:99px;padding:3px 10px;font-size:13.5px;font-weight:700}
+.sem{display:grid;gap:7px;margin-top:8px}
+.sem div{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
+.sem i{width:12px;height:12px;border-radius:50%;flex:none}
+.goalBox{background:linear-gradient(135deg,var(--tq),#14807f);color:#fff;border-radius:24px;padding:20px;text-align:center;margin:16px 0}
+.goalBox small{font-weight:700;opacity:.9}
+.goalBox strong{display:block;font:800 clamp(22px,6vw,28px)/1.2 "Baloo 2";margin:6px 0}
+.goalBox p{font-weight:600;font-size:15.5px}
+.cta{background:#fff;border:3px solid var(--gd);border-radius:28px;padding:22px 18px;margin:22px 0 10px;text-align:center;box-shadow:0 10px 30px rgba(245,166,35,.18)}
+.cta h3{font-size:clamp(24px,6.5vw,30px);font-weight:800}
+.cta .hand{font-size:24px;color:var(--tq);display:block;margin-bottom:4px}
+.cta ul{text-align:left;padding:0;list-style:none;margin:14px 0 4px;display:grid;gap:8px}
+.cta li{display:flex;gap:10px;font-weight:600;font-size:15.5px;line-height:1.45}
+.cta li b{color:var(--tq);font-weight:800}
+.cta li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--tq2);color:var(--tq);display:grid;place-items:center;font-weight:800;font-size:14px}
+.price{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0;font:800 26px "Baloo 2"}
+.price small{display:block;font:700 13px Nunito;color:var(--soft)}
+.by{font-size:13.5px;color:var(--soft);font-weight:700;margin-top:10px}
+.bnHead{font:800 19px "Baloo 2";margin:18px 0 10px}
+.bens{display:grid;gap:10px;text-align:left}
+.ben{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#fff,var(--tq2));border:2px solid var(--tq2);border-radius:20px;padding:13px 14px}
+.ben i{font-style:normal;font-size:22px;width:44px;height:44px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 10px rgba(22,50,79,.08)}
+.ben b{display:block;font:700 17px/1.2 "Baloo 2";color:var(--ink);margin-bottom:3px}
+.ben p{font-size:15px;line-height:1.45;color:var(--soft);font-weight:600}
+.fitFor{margin:16px 0 4px}
+.fitFor > span{display:block;font:700 15px Nunito;color:var(--soft);margin-bottom:8px}
+.fitFor div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.fitFor b{background:var(--gd2);border-radius:99px;padding:6px 14px;font:700 15px "Baloo 2"}
+.rev{background:var(--ink);color:#fff;border-radius:24px;padding:20px 18px;margin:18px 0 10px;text-align:center}
+.rev .hand{font-size:22px;color:var(--gd);display:block}
+.rev h3{font-size:22px;font-weight:800;margin:2px 0 6px}
+.rev p{font-size:15.5px;opacity:.92}
+.rev .btn{background:#fff;color:var(--ink);box-shadow:0 5px 0 #0b1c2e}
+.ok{text-align:center;color:var(--tq);font-weight:700;font-size:15px;min-height:22px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top" id="top"><div class="in" id="topIn"></div></header>
+
+<div class="wrap">
+
+<!-- INICIO -->
+<section class="scr on hero" id="s0">
+  <span class="seal"><b>R</b>Basado en el método RUTA</span>
+  <span class="kicker">Terminé la universidad, ¿y ahora qué?</span>
+  <h1>Tu ruta para tu <em>mejor año profesional</em></h1>
+  <p class="promise">Terminaste la universidad, con título o en camino a él. Descubre en minutos hacia dónde ir y el camino para tener tu mejor año profesional.</p>
+  <div class="map" aria-label="Mapa de un camino que empieza en el título y pasa por cuatro estaciones hasta tu mejor año profesional">
+    <svg viewBox="0 0 520 300" role="img">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3F4F3"/><stop offset="1" stop-color="#FFF8E7"/></linearGradient>
+        <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#16324F" flood-opacity=".18"/></filter>
+      </defs>
+      <rect width="520" height="300" rx="24" fill="url(#sky)"/>
+      <g fill="#F5A623" opacity=".55"><path d="M90 40 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/><path d="M250 60 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z"/><path d="M360 30 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z"/></g>
+      <path d="M0 230 Q120 190 240 225 T520 210 V300 H0Z" fill="#cfece9"/>
+      <path d="M0 255 Q140 230 280 260 T520 250 V300 H0Z" fill="#b5e0dc"/>
+      <path d="M40 262 C110 262 90 170 170 170 S240 250 300 200 S350 90 420 110 S470 70 470 64" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+      <path d="M40 262 C110 262 90 170 170 170 S240 250 300 200 S350 90 420 110 S470 70 470 64" fill="none" stroke="#F5A623" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/>
+      <g transform="translate(14 226)" filter="url(#sh)"><path d="M0 8 L24 0 L48 8 L24 16Z" fill="#16324F"/><path d="M10 12 v9 q14 8 28 0 v-9 l-14 5Z" fill="#16324F"/><path d="M44 9 v12" stroke="#F5A623" stroke-width="2.5"/></g>
+      <text x="40" y="216" font-family="Caveat" font-weight="700" font-size="17" fill="#16324F" text-anchor="middle">Tu carrera</text>
+      <g font-family="Baloo 2" font-weight="800" font-size="22" text-anchor="middle" filter="url(#sh)">
+        <circle cx="100" cy="226" r="22" fill="#1B9C9C"/><text x="100" y="234" fill="#fff">R</text>
+        <circle cx="185" cy="175" r="22" fill="#1B9C9C"/><text x="185" y="183" fill="#fff">U</text>
+        <circle cx="300" cy="200" r="22" fill="#1B9C9C"/><text x="300" y="208" fill="#fff">T</text>
+        <circle cx="398" cy="108" r="22" fill="#1B9C9C"/><text x="398" y="116" fill="#fff">A</text>
+      </g>
+      <g font-family="Nunito" font-weight="800" font-size="13" fill="#16324F" text-anchor="middle">
+        <text x="112" y="275">Reconoce</text><text x="185" y="140">Ubica</text><text x="300" y="242">Transforma</text><text x="380" y="150">Acciona</text>
+      </g>
+      <g filter="url(#sh)"><line x1="470" y1="66" x2="470" y2="18" stroke="#16324F" stroke-width="4" stroke-linecap="round"/><path d="M472 20 L504 30 L472 42Z" fill="#F5A623"/></g>
+      <g transform="translate(470 82)" filter="url(#sh)"><path d="M0 -13 l3.8 7.8 8.6 1.2 -6.2 6 1.5 8.6 -7.7 -4.1 -7.7 4.1 1.5 -8.6 -6.2 -6 8.6 -1.2z" fill="#F5A623"/></g>
+      <text x="452" y="128" font-family="Caveat" font-weight="700" font-size="19" fill="#16324F" text-anchor="middle">¡Mi mejor año!</text>
+    </svg>
+  </div>
+  <div class="ruta">
+    <p class="rutaT">¿Qué es el método <span>RUTA</span>?</p>
+    <p class="rutaD">Un camino de 4 estaciones para pasar de “no sé qué hacer” a un plan claro. En cada estación respondes una pregunta y avanzas a la siguiente.</p>
+    <div class="rgrid">
+      <div><b>R</b><strong>Reconoce</strong><em>¿Dónde estoy?</em><small>Lo que ya lograste y tu mayor fortaleza.</small></div>
+      <div><b>U</b><strong>Ubica</strong><em>¿A dónde quiero llegar?</em><small>Cómo estás hoy en cada área de tu vida profesional.</small></div>
+      <div><b>T</b><strong>Transforma</strong><em>¿Qué tengo que cambiar?</em><small>El camino que eliges para tu año.</small></div>
+      <div><b>A</b><strong>Acciona</strong><em>¿Cómo voy a llegar?</em><small>Tu meta principal y tu primer paso.</small></div>
+    </div>
+    <p class="rutaF">Al final ves tu ruta completa en una sola pantalla.</p>
+  </div>
+  <div class="for">
+    <div><i>🎓</i>Ya te titulaste, hace poco o hace años</div>
+    <div><i>📜</i>Egresaste y aún no te titulas</div>
+    <div><i>💼</i>Buscas trabajo, ya trabajas o eres independiente</div>
+    <div><i>🧭</i>Sientes que tu carrera no avanza como esperabas</div>
+  </div>
+  <div class="meta-row"><span class="pill">⚡ En pocos minutos</span><span class="pill">📱 Desde tu celular</span><span class="pill">🗺 4 estaciones</span></div>
+  <div class="field">
+    <label class="q" for="name">¿Cómo te llamas?</label>
+    <input type="text" id="name" placeholder="Tu nombre" autocomplete="given-name">
+  </div>
+  <button class="btn" data-go="1">Empezar mi ruta →</button>
+  <p class="brandFoot"><span class="bmark">✦</span>Revoluciona con Sandra</p>
+</section>
+
+<!-- R -->
+<section class="scr" id="s1">
+  <div class="stHead"><div class="big">R</div><div><small>Estación 1 · ¿Dónde estoy?</small><h2>Reconoce</h2></div></div>
+  <p class="lead">Antes de mirar hacia adelante, mira lo que ya lograste. Terminar la universidad no es el final: es tu punto de partida.</p>
+  <div class="card">
+    <label class="q">Hoy estoy…</label>
+    <div class="chips" data-single="sit">
+      <button class="chip">Ya me titulé</button><button class="chip">Egresé y aún no me titulo</button>
+    </div>
+    <label class="q" style="margin-top:14px">Salí de la universidad…</label>
+    <div class="chips" data-single="time">
+      <button class="chip">Hace menos de 6 meses</button><button class="chip">Hace 6 meses a 1 año</button><button class="chip">Hace 1 a 3 años</button><button class="chip">Hace más de 3 años</button>
+    </div>
+  </div>
+  <div class="card">
+    <label class="q">1. ¿Qué lograste en tu carrera? <small>(marca todo lo que aplique)</small></label>
+    <div class="chips" data-multi="wins">
+      <button class="chip">Terminé algo que muchos dejan</button><button class="chip">Terminé mi carrera</button><button class="chip">Sustenté o expuse ante un jurado</button><button class="chip">Aprendí a investigar</button><button class="chip">Gané confianza al exponer</button><button class="chip">Conseguí mi primer empleo</button><button class="chip">Hice prácticas</button><button class="chip">Mejoré mis ingresos</button><button class="chip">Amplié mis contactos</button>
+    </div>
+    <input type="text" id="winx" placeholder="Otro logro (opcional)" style="margin-top:12px">
+  </div>
+  <div class="card">
+    <label class="q">2. ¿Cuál es tu mayor fortaleza como profesional? <small>(elige una)</small></label>
+    <div class="chips" data-single="str">
+      <button class="chip">Investigar</button><button class="chip">Analizar datos</button><button class="chip">Redactar</button><button class="chip">Organizarme y cumplir plazos</button><button class="chip">Comunicar y exponer</button><button class="chip">Trabajar en equipo</button><button class="chip">Resolver problemas</button><button class="chip">Aprender rápido</button>
+    </div>
+    <p class="mini" id="strTip"></p>
+  </div>
+  <div class="card">
+    <label class="q" for="fear">3. ¿Qué te da miedo de esta etapa?</label>
+    <textarea id="fear" placeholder="Ej.: Que pase el tiempo y siga en el mismo trabajo, o que no me contraten por no tener experiencia."></textarea>
+  </div>
+  <div class="tip"><div class="ic">💡</div><div><b>Dato de Sandra</b><p>Es normal sentir vértigo al salir de la universidad: dejaste un camino con reglas claras y entraste a uno donde tú pones las reglas. Nombrar el miedo es el primer paso para que deje de decidir por ti.</p></div></div>
+  <p class="err" id="e1"></p>
+  <div class="nav"><button class="back" data-go="0">← Atrás</button><button class="btn" data-go="2">Siguiente estación →</button></div>
+</section>
+
+<!-- U -->
+<section class="scr" id="s2">
+  <div class="stHead"><div class="big">U</div><div><small>Estación 2 · ¿Dónde estoy exactamente?</small><h2>Ubica</h2></div></div>
+  <p class="lead">Esta es tu <b>rueda de la vida profesional</b>. Califica del 1 al 10 qué tan satisfecho o satisfecha estás hoy con cada área. Sé honesto contigo: nadie más la ve.</p>
+  <div class="card">
+    <div class="radar" id="radar1"></div>
+    <p class="read" id="read1"></p>
+  </div>
+  <div class="card">
+    <div class="scale"><span>1 = muy lejos de lo que quiero</span><span>10 = tal como lo quiero</span></div>
+    <div class="parts" id="parts"></div>
+  </div>
+  <div class="tip"><div class="ic">🎯</div><div><b>Cómo leer tu rueda</b><p>Si tu rueda fuera la llanta de un auto, ¿avanzaría suave o a saltos? Las áreas más bajas no son un fracaso: son las que más rápido pueden mejorar tu año.</p></div></div>
+  <div class="nav"><button class="back" data-go="1">← Atrás</button><button class="btn" data-go="3">Siguiente estación →</button></div>
+</section>
+
+<!-- T -->
+<section class="scr" id="s3">
+  <div class="stHead"><div class="big">T</div><div><small>Estación 3 · ¿Qué tengo que cambiar?</small><h2>Transforma</h2></div></div>
+  <p class="lead">Lo que te trajo hasta aquí no te va a llevar al siguiente nivel. ¿Cuál es <b>tu camino posible</b> para este año? Elige <b>uno</b>: el que más te mueve hoy.</p>
+  <div class="card">
+    <div class="frenos" id="caminos"></div>
+    <div class="reframe" id="camInfo"></div>
+  </div>
+  <p class="err" id="e3"></p>
+  <div class="nav"><button class="back" data-go="2">← Atrás</button><button class="btn" data-go="4">Siguiente estación →</button></div>
+</section>
+
+<!-- A -->
+<section class="scr" id="s4">
+  <div class="stHead"><div class="big">A</div><div><small>Estación 4 · ¿Cómo voy a llegar?</small><h2>Acciona</h2></div></div>
+  <p class="lead">Una meta que no escribes se olvida fácil. Escríbela y da el primer paso esta misma semana.</p>
+  <div class="card">
+    <label class="q" for="goal">Mi meta principal para este año</label>
+    <textarea id="goal" placeholder="Ej.: Conseguir un trabajo en el área de calidad de una empresa mediana, con un sueldo mayor al que tengo hoy."></textarea>
+    <p class="smart">✍️ Una buena meta dice <b>qué</b> quieres lograr y cómo sabrás que lo lograste.</p>
+  </div>
+  <div class="card">
+    <label class="q" for="step">Mi primer paso esta semana</label>
+    <textarea id="step" placeholder="Algo concreto que puedas hacer en menos de 1 hora."></textarea>
+    <div class="sug" id="sug"></div>
+  </div>
+  <div class="tip"><div class="ic">🚀</div><div><b>Dato de Sandra</b><p>El primer paso tiene que ser tan pequeño que no puedas decir “no tengo tiempo”. La más pequeña de las acciones vale más que la mejor de las intenciones.</p></div></div>
+  <p class="err" id="e4"></p>
+  <div class="nav"><button class="back" data-go="3">← Atrás</button><button class="btn gold" data-go="5">Ver mi ruta ✨</button></div>
+</section>
+
+<!-- RESULTADO -->
+<section class="scr res" id="s5">
+  <span class="seal"><b>✓</b>Tu ruta está lista</span>
+  <h2 id="resT">Esta es <em>tu ruta</em></h2>
+  <p class="lead" id="resLead"></p>
+
+  <div class="card">
+    <div class="radar" id="radar2"></div>
+    <p class="read" id="read2"></p>
+  </div>
+
+  <div class="card" id="resSteps"></div>
+
+  <div class="goalBox" id="goalBox"></div>
+
+  <div class="cta">
+    <span class="hand">Ya tienes tu ruta…</span>
+    <h3>Ahora diséñala y hazla realidad con la guía <span style="color:var(--tq)">Mi mejor año profesional</span></h3>
+    <p class="lead" style="margin-top:8px">Diséñalo en 4 pasos y hazlo realidad. Basado en el método RUTA.</p>
+    <p style="margin-top:10px;background:var(--tq2);border-radius:16px;padding:10px 14px;font-weight:700;font-size:15.5px">Este mapa te mostró dónde estás y hacia dónde ir. La guía te da el paso a paso para recorrer el camino.</p>
+    <p class="bnHead">Lo que vas a lograr con la guía</p>
+    <div class="bens">
+      <div class="ben"><i>🎯</i><div><b>De “quiero algo mejor” a metas que sí se cumplen</b><p>Convierte tu meta en 3 metas medibles: sabrás qué lograr, para cuándo y cómo saber que lo lograste.</p></div></div>
+      <div class="ben"><i>🗓️</i><div><b>Sabrás qué hacer cada semana</b><p>Tu plan aterrizado en meses, semanas y días, según el tiempo real que tienes, aunque trabajes.</p></div></div>
+      <div class="ben"><i>🧭</i><div><b>¿Trabajo, maestría o emprender? Decide sin dudar</b><p>Compara tus caminos con pros, contras y lo que pide cada uno, y elige con criterio, no por presión.</p></div></div>
+      <div class="ben"><i>🔓</i><div><b>Adiós al “no tengo experiencia”</b><p>Suelta las creencias que te frenan, deja de compararte y cambia hábitos de estudiante por hábitos de profesional.</p></div></div>
+      <div class="ben"><i>📈</i><div><b>Tu carrera en movimiento todo el año</b><p>Hábitos para mantener vivos tu CV, tu LinkedIn y tus contactos, y un tablero de avance para ver tu progreso de un vistazo.</p></div></div>
+      <div class="ben"><i>✍️</i><div><b>Nunca empiezas desde cero</b><p>Cada ejercicio trae un ejemplo resuelto de alguien como tú: lo ves, lo adaptas y avanzas.</p></div></div>
+    </div>
+    <div class="fitFor"><span>Sirve si eres:</span><div><b>💼 Empleado</b><b>🧑‍💻 Independiente</b><b>🔎 Buscando trabajo</b></div><span style="margin-top:12px">Ya te titulaste o aún estás en camino:</span><div><b>🎓 Titulado</b><b>📜 Egresado</b></div></div>
+    <div class="price"><div>S/ 20<small>en Perú</small></div><div>US$ 7<small>otros países</small></div></div>
+    <a class="btn gold" id="buy" href="https://wa.link/em5tcr" target="_blank" rel="noopener">Quiero mi guía →</a>
+    <p class="by">Revoluciona con Sandra</p>
+  </div>
+
+  <button class="btn ghost" id="copy">Copiar mi ruta 📋</button>
+  <p class="ok" id="ok"></p>
+  <button class="btn ghost" data-go="0" style="margin-top:12px">🏠 Ir al inicio</button>
+  <button class="back" data-go="1" style="display:block;margin:0 auto">↺ Revisar mis respuestas</button>
+  <p class="brandFoot"><span class="bmark">✦</span>Revoluciona con Sandra</p>
+</section>
+
+</div>
+
+<script>
+{
+/* ===== CONFIGURA AQUÍ TUS ENLACES ===== */
+const LINK_COMPRA = "https://wa.link/em5tcr";        // enlace de compra de la guía (Hotmart o WhatsApp)
+
+const AREAS=[
+ {n:"Empleo o trabajo actual",s:"Empleo",step:"Escribe en 3 líneas cómo sería tu trabajo ideal: qué haces, dónde y con quién."},
+ {n:"Ingresos",s:"Ingresos",step:"Busca 3 ofertas reales del puesto que quieres y anota cuánto pagan."},
+ {n:"Formación",s:"Formación",step:"Haz una lista de 3 cursos o programas que te acerquen a lo que quieres."},
+ {n:"Habilidades",s:"Habilidades",step:"Elige 1 habilidad que piden las ofertas que te interesan y dale 30 minutos para empezar a aprenderla."},
+ {n:"Contactos",s:"Contactos",step:"Escribe a 1 excompañero, docente o asesor para contarle en qué estás y qué buscas."},
+ {n:"Marca personal y LinkedIn",s:"LinkedIn",step:"Actualiza tu titular de LinkedIn: tu carrera + lo que sabes hacer + lo que buscas."},
+ {n:"Trámites (titulación, colegiatura, certificados)",s:"Trámites",step:"Averigua los requisitos, plazos y costos de tu titulación, tu colegiatura o el trámite que tienes pendiente."},
+ {n:"Bienestar",s:"Bienestar",step:"Agenda 1 bloque fijo de descanso o ejercicio esta semana y trátalo como una cita."}
+];
+const STR={
+ "Investigar":"Tus trabajos de investigación lo demuestran: sabes buscar información, contrastarla y llegar a conclusiones. Eso vale en cualquier puesto que tome decisiones.",
+ "Analizar datos":"Las empresas buscan personas que conviertan datos en decisiones. Si procesaste datos en tu tesis o en tus cursos, ya lo hiciste.",
+ "Redactar":"Escribir claro es escaso y muy valorado: informes, propuestas, correos que convencen. Ponlo como logro, no como detalle.",
+ "Organizarme y cumplir plazos":"Terminar una carrera es gestionar un proyecto de años. Esa es una habilidad que puedes contar con ejemplos en una entrevista.",
+ "Comunicar y exponer":"Defendiste tu trabajo frente a un jurado. Pocas pruebas de comunicación son más exigentes que esa.",
+ "Trabajar en equipo":"Coordinar con asesores, jurados y compañeros también es trabajo en equipo. Piensa en un ejemplo concreto para contarlo.",
+ "Resolver problemas":"Toda investigación nace de un problema. Saber plantearlo y buscarle salida es lo que te diferencia en cualquier trabajo.",
+ "Aprender rápido":"En un mercado que cambia tanto, aprender rápido vale más que saberlo todo. Úsalo a tu favor cuando cambies de reto."
+};
+const CAMINOS=[
+ {i:"💼",n:"Conseguir trabajo",d:"Quiero mi primer empleo o uno mejor.",asks:"Pasar de “postular a todo” a una búsqueda enfocada: un tipo de puesto claro y un CV y LinkedIn que muestren lo que sabes hacer.",keys:[5,4,3],step:"Elige 1 tipo de puesto y guarda 5 ofertas reales: subraya lo que piden y que tú ya tienes."},
+ {i:"📈",n:"Crecer donde estoy",d:"Quiero un ascenso, más responsabilidad o un aumento.",asks:"Hacer visible tu aporte con resultados concretos y prepararte para el puesto que quieres antes de que se abra.",keys:[0,1,3],step:"Anota 3 logros de tu trabajo en los últimos 6 meses, con números si puedes."},
+ {i:"🎓",n:"Especializarme o hacer una maestría",d:"Quiero seguir formándome.",asks:"Elegir con criterio: qué puertas te abre, cuánto cuesta, cuánto tiempo te pide, y tener tus trámites al día.",keys:[2,1,6],step:"Compara 2 programas: costo, duración, modalidad y a qué puestos te acercan."},
+ {i:"🔀",n:"Cambiar de área",d:"Lo que hago hoy no es lo que quiero.",asks:"Descubrir qué habilidades de tu carrera sirven en la nueva área y conocer a personas que ya trabajan ahí.",keys:[3,4,2],step:"Busca 3 personas que trabajen en el área que te interesa y escríbele a una."},
+ {i:"📜",n:"Titularme",d:"Egresé y quiero mi título este año.",asks:"Elegir tu modalidad de titulación (tesis, trabajo de suficiencia u otra que ofrezca tu universidad), ponerle fecha y avanzar cada semana, mientras cuidas tus ingresos y tu energía.",keys:[6,2,7],step:"Averigua en tu universidad qué modalidades de titulación tienes, sus requisitos y plazos."},
+ {i:"🚀",n:"Emprender",d:"Quiero ofrecer mis servicios o crear mi negocio.",asks:"Comprobar que alguien pagaría por lo que ofreces antes de invertir, y cuidar tus ingresos mientras despegas.",keys:[1,4,7],step:"Escribe en una línea qué problema resolverías y para quién, y pregúntaselo a 3 personas."}
+];
+const S={name:"",sit:"",time:"",wins:[],winx:"",str:"",fear:"",scores:AREAS.map(()=>5),camino:-1,goal:"",step:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem("rutaTitulado")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("rutaTitulado",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avg=()=>S.scores.reduce((a,b)=>a+b,0)/S.scores.length;
+const low=()=>{let m=0;S.scores.forEach((v,i)=>{if(v<S.scores[m])m=i});return m};
+const high=()=>{let m=0;S.scores.forEach((v,i)=>{if(v>S.scores[m])m=i});return m};
+const stage=a=>a<4?"construyendo tus bases":a<7.5?"en pleno despegue":"con bases sólidas para dar el gran salto";
+const col=v=>v<=4?"#F5A623":v<=7?"#f7cf7a":"#1B9C9C";
+const lab=v=>v<=4?"por trabajar":v<=7?"en camino":"fortaleza";
+
+/* top progress */
+$("topIn").innerHTML='<button class="home" id="home" aria-label="Ir al inicio" title="Ir al inicio">🏠</button>'+["R","U","T","A"].map(l=>`<div class="st"><span class="dot">${l}</span><span class="bar"></span></div>`).join("")+'<span class="flag" aria-hidden="true">⭐</span>';
+document.querySelectorAll(".dot").forEach((d,i)=>d.dataset.d=i+1);
+document.querySelectorAll(".bar").forEach((b,i)=>b.dataset.b=i+1);
+
+/* radar */
+function radar(el){
+ const N=AREAS.length,c=180,R=112,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+ let g="";
+ [2,4,6,8,10].forEach(k=>{g+=`<polygon points="${AREAS.map((_,i)=>pt(i,R*k/10).join(",")).join(" ")}" fill="${k%4?'none':'#FFF8E7'}" stroke="#eadfca" stroke-width="1"/>`});
+ AREAS.forEach((_,i)=>{const[x,y]=pt(i,R);g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="#eadfca"/>`});
+ g+=`<polygon points="${S.scores.map((v,i)=>pt(i,R*v/10).join(",")).join(" ")}" fill="rgba(27,156,156,.28)" stroke="#1B9C9C" stroke-width="3" stroke-linejoin="round"/>`;
+ const lo=low();
+ S.scores.forEach((v,i)=>{const[x,y]=pt(i,R*v/10);g+=`<circle cx="${x}" cy="${y}" r="5.5" fill="${i===lo?'#F5A623':'#1B9C9C'}" stroke="#fff" stroke-width="2"/>`});
+ AREAS.forEach((p,i)=>{const[x,y]=pt(i,R+30);const a=Math.abs(x-c)<8?"middle":x>c?"start":"end";const dx=a==="start"?-12:a==="end"?12:0;
+  g+=`<text x="${x+dx}" y="${y}" text-anchor="${a}" font-family="Nunito" font-weight="800" font-size="13" fill="${i===lo?'#c9830f':'#16324F'}">${p.s}</text><text x="${x+dx}" y="${y+16}" text-anchor="${a}" font-family="Baloo 2" font-weight="800" font-size="15" fill="#1B9C9C">${S.scores[i]}</text>`});
+ el.innerHTML=`<svg viewBox="-20 -6 400 380" role="img" aria-label="Rueda de la vida profesional">${g}</svg>`;
+}
+function readTxt(){const a=avg();return`Promedio <b>${a.toFixed(1)}</b>/10 · Estás <b>${stage(a)}</b>. Tu área más baja: <b>${AREAS[low()].n}</b>.`}
+
+/* U sliders */
+$("parts").innerHTML=AREAS.map((p,i)=>`<label class="part"><span>${p.n}</span><output id="o${i}">${S.scores[i]}</output><input type="range" min="1" max="10" value="${S.scores[i]}" data-i="${i}" aria-label="${p.n}"></label>`).join("");
+const paint=r=>r.style.setProperty("--p",((r.value-1)/9*100)+"%");
+document.querySelectorAll("#parts input").forEach(r=>{paint(r);r.addEventListener("input",()=>{const i=+r.dataset.i;S.scores[i]=+r.value;$("o"+i).textContent=r.value;paint(r);radar($("radar1"));$("read1").innerHTML=readTxt();save()})});
+
+/* chips */
+function strTip(){const t=STR[S.str],el=$("strTip");if(!t){el.classList.remove("on");return}el.innerHTML="⭐ "+t;el.classList.add("on")}
+document.querySelectorAll("[data-single]").forEach(g=>{const k=g.dataset.single;g.querySelectorAll(".chip").forEach(b=>{if(b.textContent===S[k])b.classList.add("on");b.onclick=()=>{g.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");S[k]=b.textContent;save();if(k==="str")strTip();$("e1").textContent=""}})});
+document.querySelectorAll("[data-multi]").forEach(g=>{const k=g.dataset.multi;g.querySelectorAll(".chip").forEach(b=>{if(S[k].includes(b.textContent))b.classList.add("on");b.onclick=()=>{b.classList.toggle("on");S[k]=[...g.querySelectorAll(".chip.on")].map(x=>x.textContent);save()}})});
+strTip();
+
+/* text fields */
+["name","winx","fear","goal","step"].forEach(k=>{const el=$(k);el.value=S[k]||"";el.addEventListener("input",()=>{S[k]=el.value;save()})});
+
+/* caminos */
+function drawCam(){
+ $("caminos").innerHTML=CAMINOS.map((f,i)=>`<button class="fr${S.camino===i?' on':''}" data-f="${i}"><i>${f.i}</i><span><b>${f.n}</b>${f.d}</span></button>`).join("");
+ document.querySelectorAll("#caminos .fr").forEach(b=>b.onclick=()=>{S.camino=+b.dataset.f;save();drawCam();$("e3").textContent=""});
+ const f=CAMINOS[S.camino],r=$("camInfo");
+ if(!f){r.classList.remove("on");return}
+ const ks=f.keys.map(k=>({k,v:S.scores[k]}));
+ const weak=ks.filter(x=>x.v<=5);
+ r.innerHTML=`<div class="asks"><small>Lo que este camino te pide</small>${f.asks}</div>
+ <div class="keys"><p>Las 3 áreas clave de tu rueda para este camino</p>${ks.map(x=>`<div class="kv"><span>${AREAS[x.k].n}</span><b style="background:${col(x.v)}33;color:${x.v<=4?'#b3560a':x.v<=7?'#9a6a10':'#137474'}">${x.v}/10</b></div>`).join("")}
+ <p class="keynote">${weak.length?`👀 <b>${weak.map(x=>AREAS[x.k].n).join(", ").replace(/, ([^,]*)$/," y $1")}</b> ${weak.length>1?"están bajas":"está baja"} para el camino que elegiste: ahí está tu mayor oportunidad este año.`:"💪 Tus áreas clave para este camino están bien encaminadas: tienes buena base para avanzar rápido."}</p></div>`;
+ r.classList.add("on");
+}
+drawCam();
+
+/* A */
+function sug(){
+ const lo=low(),f=CAMINOS[S.camino];
+ const opts=[];if(f)opts.push(f.step);if(AREAS[lo].step!==opts[0])opts.push(AREAS[lo].step);
+ $("sug").innerHTML=`¿No se te ocurre? Según tu ruta, podrías empezar así:`+opts.map((o,i)=>`<button type="button" data-s="${i}">👉 ${o}</button>`).join("");
+ $("sug").querySelectorAll("button").forEach(b=>b.onclick=()=>{const t=opts[+b.dataset.s];$("step").value=t;S.step=t;save()});
+}
+
+/* result */
+function result(){
+ const nm=S.name.trim(),a=avg(),lo=low(),hi=high(),f=CAMINOS[S.camino];
+ $("resT").innerHTML=nm?`${esc(nm)}, esta es <em>tu ruta</em>`:`Esta es <em>tu ruta</em>`;
+ $("resLead").textContent=`Hoy estás ${stage(a)}. Este es tu mapa: lo que ya tienes, dónde estás, hacia dónde vas y tu primer paso.`;
+ radar($("radar2"));$("read2").innerHTML=readTxt();
+ const wins=[...S.wins];if(S.winx.trim())wins.push(S.winx.trim());
+ const firstStep=S.step.trim()?esc(S.step.trim()):(f?f.step:AREAS[lo].step);
+ $("resSteps").innerHTML=`
+ <div class="rs"><div class="l">R</div><div><h3>Reconoces</h3><p>${S.sit==="Egresé y aún no me titulo"?"Egresaste":"Te titulaste"}; saliste de la universidad <b>${esc((S.time||"hace un tiempo").toLowerCase())}</b>${S.str?` y tu mayor fortaleza es <b>${esc(S.str.toLowerCase())}</b>`:""}.</p>${wins.length?`<div class="tags">${wins.map(x=>`<span class="tag">✓ ${esc(x)}</span>`).join("")}</div>`:""}${S.fear.trim()?`<p>Lo que te da miedo: “${esc(S.fear.trim())}”. Ahora que lo nombraste, ya no decide por ti.</p>`:""}</div></div>
+ <div class="rs"><div class="l">U</div><div><h3>Te ubicas</h3><p>Tu área más fuerte es <b>${AREAS[hi].n}</b> y la que más necesita atención es <b>${AREAS[lo].n}</b>.</p><div class="sem">${AREAS.map((p,i)=>`<div><i style="background:${col(S.scores[i])}"></i>${p.n} · ${S.scores[i]}/10 · ${lab(S.scores[i])}</div>`).join("")}</div></div></div>
+ <div class="rs"><div class="l">T</div><div><h3>Transformas</h3>${f?`<p>Tu camino posible: <b>${f.i} ${f.n}</b>.</p><p>Te pide: ${f.asks}</p>`:`<p>Aún no eliges tu camino.</p>`}</div></div>
+ <div class="rs"><div class="l">A</div><div><h3>Accionas</h3><p>Tu primer paso esta semana: <b>${firstStep}</b></p></div></div>`;
+ $("goalBox").innerHTML=`<small>⭐ Mi meta principal para este año</small><strong>${esc(S.goal.trim())}</strong><p>Entre tu punto A (hoy, promedio ${a.toFixed(1)}/10) y tu punto B (tu mejor año profesional) hay un camino. Ya diste el primer paso: verlo.</p>`;
+ $("buy").href=LINK_COMPRA;
+}
+function summary(){
+ const f=CAMINOS[S.camino],lo=low();
+ return `🗺 MI RUTA PARA MI MEJOR AÑO PROFESIONAL${S.name.trim()?" – "+S.name.trim():""}\n\nR · ${S.sit||"Salí de la universidad"} (salí ${(S.time||"hace un tiempo").toLowerCase()}). Mi fortaleza: ${S.str||"por definir"}.\nU · Promedio ${avg().toFixed(1)}/10. Área más baja: ${AREAS[lo].n}.\nT · Mi camino: ${f?f.n:"por definir"}.\nA · Mi meta: ${S.goal.trim()||"por definir"}\n    Primer paso: ${S.step.trim()||(f?f.step:AREAS[lo].step)}\n\nBasado en el método RUTA`;
+}
+$("copy").onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$("ok").textContent="¡Copiado! Pégalo en tus notas o WhatsApp."}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("ok").textContent="¡Copiado!"}catch(_){$("ok").textContent="No se pudo copiar automáticamente."}ta.remove()}};
+
+/* navigation */
+function go(n,cur){
+ if(n>cur){
+  if(cur===1&&!S.sit){$("e1").textContent="Marca si ya te titulaste o aún no para continuar.";return}
+  if(cur===1&&!S.time){$("e1").textContent="Marca hace cuánto saliste de la universidad para continuar.";return}
+  if(cur===1&&!S.str){$("e1").textContent="Elige tu mayor fortaleza: todos tenemos una.";return}
+  if(cur===3&&S.camino<0){$("e3").textContent="Elige el camino que más te mueve hoy para continuar.";return}
+  if(cur===4&&!S.goal.trim()){$("e4").textContent="Escribe tu meta principal: una meta que no escribes se olvida fácil.";return}
+ }
+ ["e1","e3","e4"].forEach(e=>$(e).textContent="");
+ document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on"));$("s"+n).classList.add("on");
+ $("top").classList.toggle("on",n>0);
+ document.querySelectorAll(".dot").forEach(d=>{const k=+d.dataset.d;d.className="dot"+(k<n||n===5?" done":k===n?" now":"")});
+ document.querySelectorAll(".bar").forEach(b=>b.classList.toggle("done",+b.dataset.b<n||n===5));
+ if(n===2){radar($("radar1"));$("read1").innerHTML=readTxt()}
+ if(n===3)drawCam();
+ if(n===4)sug();
+ if(n===5)result();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{const cur=+b.closest(".scr").id.slice(1);go(+b.dataset.go,cur)}));
+$("home").onclick=()=>go(0,0);
+}
+</script>
+</body>
+</html>
